@@ -14,7 +14,7 @@
 <nav hidden aria-label="Choose a gift"><button aria-pressed="true" data-game="psych">Wait for iiiit…</button><button aria-pressed="false" data-game="cheese">Moldy Cheese</button></nav>
 <section id="psych" aria-label="Wait for iiiit"><p id="quote" aria-live="polite">Tap for a line.</p><button id="sense">I’M SENSING SOMETHING…</button></section>
 <section id="cheese" aria-label="Escape the Moldy Cheese" hidden><p id="status" aria-live="polite">Escape the Moldy Cheese</p><button id="run">OPEN THE DOOR</button></section>
-<p><strong>Theme songs</strong></p><p><a style="color:#fff4db;font-weight:800" href="https://www.usanetwork.com/usa-insider/best-network-tv-theme-songs#psych" target="_blank" rel="noopener noreferrer">Original theme</a> · <a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=R-atnbh-H7E" target="_blank" rel="noopener noreferrer">Boyz II Men version</a></p><p id="quiz-link" style="margin:12px 0"><a href="./quiz/" style="color:#fff4db;font-weight:800">🍍 Play the Psych quiz games</a></p><div id="audio-controls"><button id="sound" type="button" aria-pressed="true">Sound on</button><button id="test-sound" type="button">Test sound</button></div>
+<p><strong>Theme songs</strong></p><p><a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=9f2MCUqATEs" target="_blank" rel="noopener noreferrer">Original theme</a> · <a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=R-atnbh-H7E" target="_blank" rel="noopener noreferrer">Boyz II Men version</a></p><p id="quiz-link" style="margin:12px 0"><a href="./quiz/" style="color:#fff4db;font-weight:800">🍍 Play the Psych quiz games</a></p><div id="audio-controls"><button id="sound" type="button" aria-pressed="true">Sound on</button></div>
 </main>
 <script>
 
@@ -26,10 +26,6 @@ sound.onclick = () => {
   sound.textContent = muted ? 'Sound off' : 'Sound on';
   sound.setAttribute('aria-pressed', String(!muted));
   if (!muted) playSound('pop');
-};
-document.querySelector('#test-sound').onclick = () => {
-  if (muted) sound.onclick();
-  else playSound('pop');
 };
 const effects = {
   clue: [[392, 0, .12], [494, .12, .12], [587, .24, .15]],
