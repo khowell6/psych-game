@@ -9,12 +9,12 @@
 #sense:disabled{cursor:wait}
 @keyframes pineapple-wiggle{25%,75%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){#psych.revealing::before{animation:none}}
-#audio-controls{display:flex;justify-content:flex-end;margin-top:10px}#sound{font-size:.9rem;padding:8px 14px}</style>
+#audio-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}#sound{font-size:.9rem;padding:8px 14px}</style>
 <main>
 <nav hidden aria-label="Choose a gift"><button aria-pressed="true" data-game="psych">Wait for iiiit…</button><button aria-pressed="false" data-game="cheese">Moldy Cheese</button></nav>
 <section id="psych" aria-label="Wait for iiiit"><p id="quote" aria-live="polite">Tap for a line.</p><button id="sense">I’M SENSING SOMETHING…</button></section>
 <section id="cheese" aria-label="Escape the Moldy Cheese" hidden><p id="status" aria-live="polite">Escape the Moldy Cheese</p><button id="run">OPEN THE DOOR</button></section>
-<p><a href="https://www.usanetwork.com/usa-insider/best-network-tv-theme-songs#psych" target="_blank" rel="noopener noreferrer" style="color:#fff4db;font-weight:800">Hear the Psych theme</a></p><p id="quiz-link" style="margin:12px 0"><a href="./quiz/" style="color:#fff4db;font-weight:800">🍍 Play the Psych quiz games</a></p><div id="audio-controls"><button id="sound" type="button" aria-pressed="true">Sound on</button></div>
+<p><strong>Theme songs</strong></p><p><a style="color:#fff4db;font-weight:800" href="https://www.usanetwork.com/usa-insider/best-network-tv-theme-songs#psych" target="_blank" rel="noopener noreferrer">Original theme</a> · <a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=R-atnbh-H7E" target="_blank" rel="noopener noreferrer">Boyz II Men version</a></p><p id="quiz-link" style="margin:12px 0"><a href="./quiz/" style="color:#fff4db;font-weight:800">🍍 Play the Psych quiz games</a></p><div id="audio-controls"><button id="sound" type="button" aria-pressed="true">Sound on</button><button id="test-sound" type="button">Test sound</button></div>
 </main>
 <script>
 
@@ -27,6 +27,10 @@ sound.onclick = () => {
   sound.setAttribute('aria-pressed', String(!muted));
   if (!muted) playSound('pop');
 };
+document.querySelector('#test-sound').onclick = () => {
+  if (muted) sound.onclick();
+  else playSound('pop');
+};
 const effects = {
   clue: [[392, 0, .12], [494, .12, .12], [587, .24, .15]],
   pop: [[660, 0, .12, 'sine', 310]],
@@ -35,12 +39,16 @@ const effects = {
   caught: [[280, 0, .13], [165, .12, .22]],
   win: [[392, 0, .11], [523, .11, .11], [659, .22, .11], [784, .33, .24]],
 };
-function playSound(effect) {
+async function playSound(effect) {
+  try { await playEffect(effect); } catch {}
+}
+async function playEffect(effect) {
   if (muted) return;
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
   audioContext ??= new Audio();
-  if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+  if (audioContext.state !== 'running') await audioContext.resume();
+  if (muted || audioContext.state !== 'running') return;
   const start = audioContext.currentTime + .01;
   for (const [frequency, offset, length, wave = 'triangle', end = frequency] of effects[effect]) {
     const oscillator = audioContext.createOscillator();
@@ -50,7 +58,7 @@ function playSound(effect) {
     oscillator.frequency.setValueAtTime(frequency, time);
     oscillator.frequency.exponentialRampToValueAtTime(end, time + length);
     volume.gain.setValueAtTime(.001, time);
-    volume.gain.linearRampToValueAtTime(wave === 'sawtooth' ? .04 : .11, time + .015);
+    volume.gain.linearRampToValueAtTime(wave === 'sawtooth' ? .11 : .22, time + .015);
     volume.gain.exponentialRampToValueAtTime(.001, time + length);
     oscillator.connect(volume).connect(audioContext.destination);
     oscillator.start(time);
