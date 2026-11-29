@@ -1,0 +1,3 @@
+# Wait for iiiit…
+
+A fan-made Psych quote shuffle and four quizzes. Extract the ZIP and upload its contents, including the quiz folder, to the root of a GitHub repository. In Settings → Pages, publish from main and / (root). To get the pineapple icon on iPhone, open your published URL in Safari and select Share → Add to Home Screen.

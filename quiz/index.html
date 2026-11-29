@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wait for iiiit… · Psych Quiz</title>
+<meta name="apple-mobile-web-app-title" content="Wait for iiiit"><meta name="theme-color" content="#b1f216"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#b1f216;color:#133a14;font:1rem system-ui;padding:20px 16px}main{max-width:560px;margin:auto}a{color:#164922;font-weight:750}h1{font-size:clamp(2.4rem,9vw,4rem);line-height:.95;margin:24px 0}h2{margin-top:0}section{padding:20px;background:#fff7d8;border-radius:18px;margin:12px 0}.choices{display:grid;gap:8px}button{font:inherit;font-weight:800;cursor:pointer;text-align:left;padding:12px 15px;min-height:48px;border:0;border-radius:9px;background:#163e20;color:white;touch-action:manipulation}button:disabled{cursor:default}button.correct{background:#bdedab;color:#163e20}button.incorrect{background:#ffd1c4;color:#5d2016}button.secondary{background:#e7eaba;color:#163e20}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#counter{font-weight:800}#feedback{font-weight:750}#score{font-size:2.5rem;font-weight:900;margin:.25em 0}[hidden]{display:none!important}
+</style>
+<main>
+<a href="../">Quote Shuffle</a>
+<h1>🍍 Wait for iiiit…</h1>
+<section id="menu"><h2>Pick a game</h2><div class="choices" id="modes"></div></section>
+<section id="play" hidden><p id="counter"></p><h2 id="prompt"></h2><div class="choices" id="answers"></div><p id="feedback" aria-live="polite"></p><a id="source" target="_blank" rel="noopener noreferrer" hidden>Check the reference</a><div class="actions"><button id="next" hidden>Next question</button><button class="secondary" id="exit">Choose a game</button></div></section>
+<section id="end" hidden><h2>Case closed</h2><p id="score"></p><p id="recap"></p><details id="review" hidden><summary>Review missed questions</summary><ol id="missed"></ol></details><div class="actions"><button id="share">Share score</button><button class="secondary" id="replay">Play again</button><button class="secondary" id="back">Choose a game</button></div><p id="share-status" aria-live="polite"></p></section>
+</main>
+<script>
+const wiki='https://en.wikiquote.org/wiki/Psych';
+const dont='https://psychusa.fandom.com/wiki/List_of_%22Don%27t_Be...%22_Quotes';
+const aliases='https://psychusa.fandom.com/wiki/Burton_%22Gus%22_Guster';
+const transcript=(episode)=>'https://www.springfieldspringfield.co.uk/view_episode_scripts.php?tv-show=psych&episode='+episode;
+const episodeNumbers={'From the Earth to Starbucks':'1.10','Psy vs. Psy':'2.3','There Might Be Blood':'3.6','Talk Derby to Me':'3.7','Six Feet Under the Sea':'3.10','Viagra Falls':'5.6'};
+function episode(title){return wiki+'#'+encodeURIComponent(title.replaceAll(' ','_')+'_['+episodeNumbers[title]+']');}
+const speakers=['Shawn','Gus','Both'];
+const who=(prompt, answer, detail, source=episode(detail))=>({prompt, choices:speakers, answer, detail, source});
+const speakerBank=[
+ who('“I’m sensing something, Gus.”','Shawn','Bounty Hunters!',transcript('s02e09')),
+ who('“I’m getting something.”','Shawn','Feet Don’t Kill Me Now',transcript('s05e02')),
+ who('Who uses Pluto’s demotion as a pickup line?','Gus','From the Earth to Starbucks'),
+ who('Who insists he’s a queen in the middle of a discussion about being pawns?','Gus','There Might Be Blood'),
+ who('“Pinniped.”','Gus','Six Feet Under the Sea'),
+ who('Who brags about having a clear vision on a cloudy day?','Shawn','Viagra Falls'),
+ who('Who asks whether someone is a fan of delicious flavor?','Shawn','Psy vs. Psy'),
+ who('“Suck it!”','Both','Gus uses it in A Very Juliet Episode. Shawn uses it when disparaging hyphens in Shawn Rescues Darth Vader.',wiki),
+ who('Who names his lime-green jacket as being reserved for players?','Gus','Six Feet Under the Sea'),
+ who('Who describes his sweats as sneaking-around pants?','Shawn','Six Feet Under the Sea')
+];
+const endings=[
+ ['a silly goose','9 Lives'],['a crazy hooligan','9 Lives'],['a gooey chocolate chip cookie','Poker? I Barely Know Her'],
+ ['a rabid porcupine','American Duos'],['a giant snapping turtle','65 Million Years Off'],
+ ['a myopic chihuahua','There Might Be Blood'],['exactly half of an eleven-pound Black Forest ham','Six Feet Under the Sea'],
+ ['the comma in Earth, Wind & Fire','Psych Slumber Party skit'],['a paranoid schizophrenic','Psy vs. Psy'],['ridiculous','Woman Seeking Dead Husband']
+];
+const decoys=['a suspiciously damp fortune cookie','the last breadstick at a funeral','a lukewarm tater tot','a haunted toaster','a confused mall pigeon','a coupon for expired yogurt','a tamale in a necktie','the last olive at a potluck','a raccoon with a library card','a pancake in a raincoat'];
+const endingBank=endings.map(([answer,detail],i)=>({
+ prompt:'“Gus, don’t be…”',answer,choices:[answer,decoys[i],decoys[(i+3)%decoys.length]],detail,
+ source:answer.startsWith('exactly half')?episode(detail):dont
+}));
+const used=['Ghee Buttersnaps','Chocolate Columbo','Ovaltine Jenkins','MC Clap Yo Handz','Hummingbird Saltalamacchia'];
+const invented=['Dwayne “The Snack” Johnson','Detective Waffle Iron','Bartholomew Snackwell','Carlton Crouton','Sir Sips-a-Latte'];
+const aliasBank=[...used,...invented].map((prompt,i)=>({
+ prompt,choices:['Real alias','Made up'],answer:i<used.length?'Real alias':'Made up',
+ detail:i<used.length?'A name used for Gus in Psych.':'A decoy made for this game.',
+ source:prompt===used[4]?episode('Six Feet Under the Sea'):aliases
+}));
+const exchanges=[
+ ['Shawn spells out the word “sea lion.” What does Lassiter ask in response?','Is that French?','Is that a suspect?','Is that a typo?','Six Feet Under the Sea'],
+ ['After Lassiter mistakes “sea lion” for a single word, what does Gus say?','Pinniped.','Mammal.','Wrong ocean.','Six Feet Under the Sea'],
+ ['Shawn says to ring the bell. What does Gus answer?','Ding, ding.','Round two.','Hit the bell.','Viagra Falls'],
+ ['Gus says he’s nobody’s pawn. What does he call himself?','A queen.','A king.','A knight.','There Might Be Blood'],
+ ['Shawn brags that he has a “full-proof plan.” What does he actually have?','Just the phrase.','A signed confession.','An eyewitness.','There Might Be Blood'],
+ ['Shawn says Gus could get picked up for “mopery.” How does Gus respond?','Mopery?','Is that legal?','You made that up.','Talk Derby to Me'],
+ ['Gus says the DVD theory isn’t hard evidence. What title does Shawn give him?','Professor No Help','Doctor DVD','Captain Evidence','Talk Derby to Me'],
+ ['Gus points out that Shawn is wearing sweats. What does Shawn call them?','Sneaking-around pants','His lucky pants','Undercover pajamas','Six Feet Under the Sea'],
+ ['Gus notices his lime-green jacket on Shawn. Who does he say the jacket is for?','Players','Detectives','Guys on TV','Six Feet Under the Sea'],
+ ['Shawn compares the team’s persistence to a boxing match. What are they ready for, according to Gus?','The next round','The weigh-in','A rematch tomorrow','Viagra Falls']
+];
+const finishBank=exchanges.map(([prompt,answer,a,b,detail])=>({prompt,answer,choices:[answer,a,b],detail,source:episode(detail)}));
+const modes={
+ 'Who Said It?':speakerBank,
+ 'Gus, Don’t Be…':endingBank,
+ 'Real Alias or Fake Alias?':aliasBank,
+ 'Finish the Line':finishBank
+};
+const $=id=>document.getElementById(id);
+const panels=['menu','play','end'];
+let mode, round, index, score, locked, missed;
+function panel(name){for(const id of panels)$(id).hidden=id!==name;}
+function shuffled(items){
+ const copy=[...items];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+function start(name){mode=name;round=shuffled(modes[name]);index=0;score=0;missed=[];panel('play');question();}
+function question(){
+ const q=round[index];locked=false;
+ $('counter').textContent=mode+' · '+(index+1)+' / '+round.length;
+ $('prompt').textContent=q.prompt;
+ $('feedback').textContent='';$('source').hidden=true;$('next').hidden=true;
+ $('answers').replaceChildren();
+ for(const choice of shuffled(q.choices)){
+  const button=document.createElement('button');button.textContent=choice;
+  button.onclick=()=>reveal(choice);$('answers').append(button);
+ }
+}
+function reveal(choice){
+ if(locked)return;
+ locked=true;
+ const q=round[index],right=choice===q.answer;
+ if(right)score++;
+ else missed.push({question:q,choice});
+ for(const button of $('answers').children){
+  button.disabled=true;
+  if(button.textContent===q.answer)button.classList.add('correct');
+  else if(button.textContent===choice)button.classList.add('incorrect');
+ }
+ $('feedback').textContent=(right?'Correct! ':'Answer: '+q.answer+' · ')+q.detail;
+ $('source').href=q.source;$('source').hidden=false;
+ $('next').textContent=index+1===round.length?'See my score':'Next question';
+ $('next').hidden=false;$('next').focus();
+}
+$('next').onclick=()=>{
+ if(!locked)return;
+ if(++index<round.length){question();return;}
+ $('score').textContent=score+' / '+round.length;
+ $('review').hidden=missed.length===0;
+ $('review').open=false;
+ $('missed').replaceChildren();
+ for(const {question,choice} of missed){
+  const item=document.createElement('li');
+  const source=document.createElement('a');
+  item.textContent=question.prompt+' Your answer: '+choice+'. Correct answer: '+question.answer+'. ';
+  source.textContent='Reference';source.href=question.source;
+  item.append(source);$('missed').append(item);
+ }
+ $('recap').textContent=mode;$('share-status').textContent='';panel('end');
+};
+$('share').onclick=async()=>{
+ const message='I got '+score+'/'+round.length+' in '+mode+' on Wait for iiiit… 🍍 Can you beat me? '+location.href;
+ try{
+  if(navigator.share){await navigator.share({text:message});return;}
+  await navigator.clipboard.writeText(message);$('share-status').textContent='Score copied.';
+ }catch(error){
+  if(error.name!=='AbortError')$('share-status').textContent=message;
+ }
+};
+$('exit').onclick=$('back').onclick=()=>panel('menu');
+$('replay').onclick=()=>start(mode);
+for(const name of Object.keys(modes)){
+ const button=document.createElement('button');button.textContent=name;
+ button.onclick=()=>start(name);$('modes').append(button);
+}
+</script>
+</html>
