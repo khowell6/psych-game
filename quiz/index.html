@@ -14,8 +14,7 @@
 <section id="play" hidden><p id="counter"></p><h2 id="prompt"></h2><div class="choices" id="answers"></div><p id="feedback" aria-live="polite"></p><a id="source" target="_blank" rel="noopener noreferrer" hidden>Check the reference</a><div class="actions"><button id="next" hidden>Next question</button><button class="secondary" id="exit">Choose a game</button></div></section>
 <section id="end" hidden><h2>Case closed</h2><p id="score"></p><p id="recap"></p><details id="review" hidden><summary>Review missed questions</summary><ol id="missed"></ol></details><div class="actions"><button id="share">Share challenge</button><button class="secondary" id="replay">Play again</button><button class="secondary" id="back">Choose a game</button></div><p id="share-status" aria-live="polite"></p></section>
 <div id="shared-scoreboard"></div></main>
-<script src="../score-ui.js">sharedScores.mount(document.getElementById('shared-scoreboard'),'psych',Object.keys(modes).map(name=>[name,name]));
-</script><script>
+<script src="../score-ui.js"></script><script>
 const wiki='https://en.wikiquote.org/wiki/Psych';
 const dont='https://psychusa.fandom.com/wiki/List_of_%22Don%27t_Be...%22_Quotes';
 const aliases='https://psychusa.fandom.com/wiki/Burton_%22Gus%22_Guster';
@@ -67,11 +66,77 @@ const exchanges=[
  ['Shawn compares the team’s persistence to a boxing match. What are they ready for, according to Gus?','The next round','The weigh-in','A rematch tomorrow','Viagra Falls']
 ];
 const finishBank=exchanges.map(([prompt,answer,a,b,detail])=>({prompt,answer,choices:[answer,a,b],detail,source:episode(detail)}));
-const modes={
+const duos='https://www.imdb.com/title/tt1023767/quotes/';
+const lastNight='https://www.imdb.com/title/tt2025155/quotes/';
+const flavor='https://www.imdb.com/title/tt1539853/quotes/';
+const lavender='https://www.imdb.com/title/tt1171466/characters/nm0734442/';
+const woody='https://www.quotes.net/movies/psych_105515';
+const facts=[
+ ['Who spells out the suspect’s species instead of saying it?','Shawn','Six Feet Under the Sea'],
+ ['Who says sharks can type?','Gus','Six Feet Under the Sea'],
+ ['Who explains a pronunciation joke by pointing out that Rutger Hauer is Dutch?','Gus','Six Feet Under the Sea'],
+ ['Who claims to be a psychic in response to Peters asking how he spotted a lie?','Shawn','Viagra Falls'],
+ ['Who tells Gus he could be picked up for mopery?','Shawn','Talk Derby to Me'],
+ ['Who says the DVD theory isn’t strong evidence?','Gus','Talk Derby to Me'],
+ ['Who tells the spelling bee contestant that a banana can be used in pudding?','Shawn','Spellingg Bee'],
+ ['Who objects when a spelling bee clue is too easy for round three?','Gus','Spellingg Bee'],
+ ['Who jokingly says they keep a diet version of Henry’s threat in the fridge?','Shawn','American Duos'],
+ ['Who explains the extra T in his American Duos alias?','Gus','American Duos']
+];
+const moreSpeaker=facts.map(([prompt,answer,detail])=>who(prompt,answer,detail,wiki));
+const moreEndings=[
+ ['Nick Cage’s accent from Con Air','Death Is in the Air',flavor],
+ ['an incorrigible Eskimo pie with a caramel ribbon','Series quote listing','https://www.imdb.com/title/tt0491738/quotes/?item=qt1047626'],
+ ['this crevice in my arm','Truer Lies'],
+ ['the last of the international playboys','An Evening With Mr. Yang'],
+ ['Harry Potter and the Prisoner of Marzipan','Bollywood Homicide'],
+ ['the American adaptation of the British Gus','High Top Fade Out'],
+ ['the third Thompson twin with the dreads','Let’s Get Hairy'],
+ ['the new Meshach Taylor','Thrill Seekers & Hell Raisers'],
+ ['the extended “it” in “wait for it”','A Very Juliet Episode'],
+ ['both Ashlee Simpson albums','Extradition Part II: The Actual Extradition Part']
+].map(([answer,detail,source],i)=>({prompt:'Which ending belongs to this Shawn line? “Gus, don’t be…”',answer,choices:[answer,decoys[(i+1)%10],decoys[(i+6)%10]],detail,source:source??wiki}));
+const moreAliases=[
+ ['Lavender Gooms',lavender],['Gus “T.T.” Showbiz',duos],
+ ['Sh’Dynasty',aliases],['Magic Head',aliases],['Galileo Humpkins',aliases],
+ ['Sherlock Snackleton'],['Darryl Waffleworth'],['Reginald Pineappleton'],['Morris McMuffin'],['Captain Crouton']
+].map(([prompt,source])=>({prompt,choices:['Real alias','Made up'],answer:source?'Real alias':'Made up',detail:source?'A name used for Gus in Psych.':'A decoy made for this game.',source:source??aliases}));
+const moreFinish=[
+ ['Nigel compares being trapped in Gus’s car to being incarcerated inside what?','A blueberry','A grape','A lime','American Duos',duos],
+ ['When Juliet asks Lassiter to remove his sunglasses, what does he tell her to do?','Put sunglasses on','Turn the lights off','Get him a spare pair','Last Night Gus',lastNight],
+ ['Woody tells Lassiter to come back to bed. What does he call him?','Peaches','Pumpkin','Sunshine','Last Night Gus',woody],
+ ['Shawn introduces Gus on the soap-opera set. Which name comes next?','Lavender Gooms','Magic Head','Ovaltine Jenkins','Lights, Camera… Homicidio',lavender],
+ ['Shawn and Gus mishear Lassiter’s discovery as a reference to Prince. What kind of prints does Lassiter clarify he found?','Fingerprints','Footprints','Tire tracks','American Duos',duos],
+ ['Shawn describes bananas as a fruit and also as the flavor of what dessert?','Pudding','Pie','Ice cream','Spellingg Bee',wiki],
+ ['Shawn claims he and Gus are hiding from sharks. Why does he say they turned off the lights?','So the sharks can’t see them','To save the battery','To attract a rescue boat','Six Feet Under the Sea',wiki],
+ ['Gus claims sharks can do what with their fins?','Type','Clap','Play piano','Six Feet Under the Sea',wiki],
+ ['Chief Vick questions Juliet’s undercover expense. What did Juliet buy?','Skates','A jacket','A bicycle','Talk Derby to Me',wiki],
+ ['Nigel snipes about the wood Henry used to build his table. What kind of wood is he implying it is?','Driftwood','Cedar','Plywood','American Duos',duos]
+].map(([prompt,answer,a,b,detail,source])=>({prompt,answer,choices:[answer,a,b],detail,source}));
+const castBank=[
+ ['Who thinks Gus’s car feels like a blueberry prison?','Nigel','American Duos',duos,'Henry','Juliet'],
+ ['Who tells Lassiter to come back to bed, calling him Peaches?','Woody','Last Night Gus',woody,'Shawn','Gus'],
+ ['Who asks Lassiter to take his sunglasses off?','Juliet','Last Night Gus',lastNight,'Woody','Shawn'],
+ ['Who responds by telling Juliet to put sunglasses on herself?','Lassiter','Last Night Gus',lastNight,'Gus','Woody'],
+ ['Who admits she was kicked out of cheerleader camp?','Juliet','American Duos',duos,'Chief Vick','Nigel'],
+ ['Who announces that the investigators found prints?','Lassiter','American Duos',duos,'Shawn','Henry'],
+ ['Who asks Juliet whether the price of her skates is a typo?','Chief Vick','Talk Derby to Me',wiki,'Lassiter','Gus'],
+ ['Who asks if Shawn’s spelling of sea lion is French?','Lassiter','Six Feet Under the Sea',wiki,'Gus','Woody'],
+ ['Who takes credit for building the table Nigel insults?','Henry','American Duos',duos,'Gus','Shawn'],
+ ['Who introduces Gus as Lavender Gooms?','Shawn','Lights, Camera… Homicidio',lavender,'Woody','Juliet']
+].map(([prompt,answer,detail,source,a,b])=>({prompt,answer,choices:[answer,a,b],detail,source}));
+const originalModes={
  'Who Said It?':speakerBank,
  'Gus, Don’t Be…':endingBank,
  'Real Alias or Fake Alias?':aliasBank,
  'Finish the Line':finishBank
+};
+const modes={
+ 'Who Said It?':[...speakerBank,...moreSpeaker],
+ 'Gus, Don’t Be…':[...endingBank,...moreEndings],
+ 'Real Alias or Fake Alias?':[...aliasBank,...moreAliases],
+ 'Finish the Line':[...finishBank,...moreFinish],
+ 'Whole Cast':castBank
 };
 const $=id=>document.getElementById(id);
 const panels=['menu','play','end'];
@@ -90,7 +155,7 @@ function shuffled(items){
  }
  return copy;
 }
-function start(name){mode=name;seed=validChallenge&&mode===targetMode?targetSeed:1+Math.floor(Math.random()*2147483646);randomState=seed;round=shuffled(modes[name]);index=0;score=0;missed=[];panel('play');question();}
+function start(name){mode=name;seed=validChallenge&&mode===targetMode?targetSeed:1+Math.floor(Math.random()*2147483646);randomState=seed;round=shuffled(validChallenge&&mode===targetMode&&!challenge.has('deck')&&Object.hasOwn(originalModes,name)?originalModes[name]:modes[name]).slice(0,10);index=0;score=0;missed=[];panel('play');question();}
 function question(){
  const q=round[index];locked=false;
  $('counter').textContent=mode+' · '+(index+1)+' / '+round.length;
@@ -138,6 +203,7 @@ $('next').onclick=()=>{
 $('share').onclick=async()=>{
  const link=new URL(location.href);
  link.search=new URLSearchParams({mode,seed,score});
+ if(!(validChallenge&&mode===targetMode&&!challenge.has('deck')&&Object.hasOwn(originalModes,mode)))link.searchParams.set('deck','2');
  const message='I got '+score+'/'+round.length+' in '+mode+' on Wait for iiiit… 🍍 Can you beat me? '+link.href;
  try{
   if(navigator.share){await navigator.share({text:message});return;}
@@ -152,5 +218,6 @@ for(const name of Object.keys(modes)){
  const button=document.createElement('button');button.textContent=name;
  button.onclick=()=>start(name);$('modes').append(button);
 }
+sharedScores.mount($('shared-scoreboard'),'psych',Object.keys(modes).map(name=>[name,name]));
 </script>
 </html>
