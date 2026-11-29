@@ -9,14 +9,16 @@
 #sense:disabled{cursor:wait}
 @keyframes pineapple-wiggle{25%,75%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){#psych.revealing::before{animation:none}}
-#audio-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}#sound{font-size:.9rem;padding:8px 14px}#case-launch{display:block;margin:0 0 12px;padding:13px 17px;border-radius:12px;background:#bbee31;color:#192409;text-align:center;font-weight:850;text-decoration:none}
+#audio-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}#sound{font-size:.9rem;padding:8px 14px}#game-links{display:grid;gap:8px;margin-bottom:12px}
+#game-links a{display:block;padding:13px 17px;border-radius:12px;background:#bbee31;color:#192409;text-align:center;font-weight:850;text-decoration:none}
+#game-links #quiz-link{background:#523864;color:#fff4db}
 </style>
 <main>
 <nav hidden aria-label="Choose a gift"><button aria-pressed="true" data-game="psych">Wait for iiiit…</button><button aria-pressed="false" data-game="cheese">Moldy Cheese</button></nav>
-<a id="case-launch" href="./case/">🍍 Solve the Missing Pineapple Case</a>
+<div id="game-links" aria-label="Psych games"><a id="case-launch" href="./case/">🍍 Solve the Missing Pineapple Case</a><a id="quiz-link" href="./quiz/">Play the Psych Quiz Games</a></div>
 <section id="psych" aria-label="Wait for iiiit"><p id="quote" aria-live="polite">Tap for a line.</p><button id="sense">I’M SENSING SOMETHING…</button></section>
 <section id="cheese" aria-label="Escape the Moldy Cheese" hidden><p id="status" aria-live="polite">Escape the Moldy Cheese</p><button id="run">OPEN THE DOOR</button></section>
-<p><strong>Theme songs</strong></p><p><a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=9f2MCUqATEs" target="_blank" rel="noopener noreferrer">Original theme</a> · <a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=R-atnbh-H7E" target="_blank" rel="noopener noreferrer">Boyz II Men version</a></p><p id="quiz-link" style="margin:12px 0"><a href="./quiz/" style="color:#fff4db;font-weight:800">🍍 Play the Psych quiz games</a></p><div id="audio-controls"><button id="sound" type="button" aria-pressed="true">Sound on</button></div>
+<p><strong>Theme songs</strong></p><p><a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=9f2MCUqATEs" target="_blank" rel="noopener noreferrer">Original theme</a> · <a style="color:#fff4db;font-weight:800" href="https://www.youtube.com/watch?v=R-atnbh-H7E" target="_blank" rel="noopener noreferrer">Boyz II Men version</a></p><div id="audio-controls"><button id="sound" type="button" aria-pressed="true">Sound on</button></div>
 </main>
 <script>
 

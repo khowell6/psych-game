@@ -18,10 +18,17 @@ button:disabled{opacity:.65;cursor:default}
 fieldset{border:1px solid #9b78ab;border-radius:12px;margin:16px 0;padding:12px}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
 #result:focus{outline:2px solid #dcff9c;outline-offset:4px}
+details{margin:14px 0}
+summary{cursor:pointer;color:#dcff9c;font-weight:750}
+video{display:block;width:100%;margin-top:8px;border-radius:12px}
 </style>
 <main>
 <a href="../">Back to Psych</a>
 <h1>The Case of the Missing Pineapple</h1>
+<details id="case-intro">
+<summary>Watch the cartoon intro</summary>
+<video controls playsinline preload="none" poster="./missing-pineapple-poster.webp" src="./missing-pineapple.mp4" aria-label="Missing Pineapple cartoon intro"></video>
+</details>
 <div class="cartoon" id="cartoon" aria-hidden="true">🍍🔎</div>
 <p>The evidence-room pineapple vanished during a five-minute coffee break. Time for a very convincing psychic vision.</p>
 <button type="button" id="clue">I’m Sensing Something…</button>
@@ -38,6 +45,10 @@ fieldset{border:1px solid #9b78ab;border-radius:12px;margin:16px 0;padding:12px}
 <button type="button" id="replay" hidden>Replay Case</button>
 </main>
 <script>
+const intro = document.querySelector('#case-intro');
+intro.addEventListener('toggle', () => {
+  if (!intro.open) intro.querySelector('video').pause();
+});
 const evidence = [
   'A single strip of black camera tape is stuck to the empty fruit stand.',
   'The janitor’s cart was outside the whole time. The guitarist’s rehearsal was livestreamed.',
