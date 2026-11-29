@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Case of the Missing Pineapple</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#20142c;color:#fff8e9;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto}
+a{color:#dcff9c}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.1;margin:.7em 0}
+.cartoon{display:grid;place-items:center;min-height:140px;border-radius:16px;background:radial-gradient(ellipse at center,#5c7b2e,#273e26);font-size:4.5rem;letter-spacing:.1em}
+.cartoon.reveal{animation:pop .35s ease-out}
+@keyframes pop{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.cartoon.reveal{animation:none}}
+button{font:inherit;font-weight:750;padding:10px 14px;min-height:44px;border:0;border-radius:9px;background:#bbee31;color:#192409;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+fieldset{border:1px solid #9b78ab;border-radius:12px;margin:16px 0;padding:12px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+#result:focus{outline:2px solid #dcff9c;outline-offset:4px}
+</style>
+<main>
+<a href="../">Back to Psych</a>
+<h1>The Case of the Missing Pineapple</h1>
+<div class="cartoon" id="cartoon" aria-hidden="true">🍍🔎</div>
+<p>The evidence-room pineapple vanished during a five-minute coffee break. Time for a very convincing psychic vision.</p>
+<button type="button" id="clue">I’m Sensing Something…</button>
+<ol id="clues" aria-live="polite"></ol>
+<fieldset id="suspects" disabled>
+<legend>Who moved the pineapple?</legend>
+<div class="choices">
+<button type="button" value="janitor">The janitor</button>
+<button type="button" value="photographer">The photographer</button>
+<button type="button" value="guitarist">The guitarist</button>
+</div>
+</fieldset>
+<p id="result" tabindex="-1"></p>
+<button type="button" id="replay" hidden>Replay Case</button>
+</main>
+<script>
+const evidence = [
+  'A single strip of black camera tape is stuck to the empty fruit stand.',
+  'The janitor’s cart was outside the whole time. The guitarist’s rehearsal was livestreamed.',
+  'The photographer’s contact sheet shows a pineapple wearing sunglasses. The timestamp matches the coffee break.'
+];
+const clue = document.querySelector('#clue');
+const clues = document.querySelector('#clues');
+const suspects = document.querySelector('#suspects');
+const result = document.querySelector('#result');
+const replay = document.querySelector('#replay');
+const cartoon = document.querySelector('#cartoon');
+let revealed = 0;
+
+clue.onclick = () => {
+  const item = document.createElement('li');
+  item.textContent = evidence[revealed++];
+  clues.append(item);
+  suspects.disabled = false;
+  if (revealed === evidence.length) {
+    clue.disabled = true;
+    suspects.querySelector('button').focus();
+  }
+};
+suspects.querySelectorAll('button').forEach(button => {
+  button.onclick = () => {
+    const correct = button.value === 'photographer';
+    suspects.disabled = true;
+    clue.disabled = true;
+    cartoon.textContent = '📸🍍😎';
+    cartoon.classList.add('reveal');
+    result.textContent = (correct ? 'Case closed in '+revealed+(revealed === 1 ? ' clue! ' : ' clues! ') : 'The photographer did it. ')+
+      'The contact sheet gave it away. It was a glamour shoot. The pineapple insisted on sunglasses.';
+    replay.hidden = false;
+    result.focus();
+  };
+});
+replay.onclick = () => {
+  revealed = 0;
+  clues.replaceChildren();
+  result.textContent = '';
+  cartoon.textContent = '🍍🔎';
+  cartoon.classList.remove('reveal');
+  suspects.disabled = true;
+  clue.disabled = false;
+  replay.hidden = true;
+  clue.focus();
+};
+</script>
+</html>
