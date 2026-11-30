@@ -16,21 +16,20 @@ nav a{text-decoration:none}
 #alias-name{font-size:clamp(1.65rem,6vw,2.5rem);color:var(--green);overflow-wrap:anywhere}
 #scene{position:relative;margin:14px 0;border-radius:14px;overflow:hidden;background:var(--panel)}
 #scene img{display:block;width:100%;height:auto}
-#target{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:none;color:#2b211b;cursor:pointer}
-#target svg{width:clamp(12px,3.2vw,19px);height:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
-#target.found{background:#181320d9;outline:2px solid var(--green);color:var(--green)}
-#target.found svg,#target:focus-visible svg{opacity:1}
-#target:focus-visible{background:#181320d9;color:var(--green)}
+#target{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--outline,#2b211b);cursor:pointer}
+#target svg{width:clamp(9px,var(--size),16px);height:auto;fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linejoin:round;stroke-linecap:round;opacity:.82;transform:rotate(var(--tilt))}
+#target.found{background:#12231ee6;outline:2px solid var(--green);color:var(--green)}
+#target.found svg,#target:focus-visible svg{opacity:1;stroke-width:2.1}
+#target:focus-visible{background:#12231ee6;color:var(--green)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Psych Arcade">
+<nav class="arcade-nav" aria-label="Psych Arcade">
 <a href="../">Home</a>
-<a href="../quiz/">All Games</a>
-<a href="?game=alias">Gus Alias Generator</a>
-<a href="?game=pineapple">Find the Pineapple</a>
+<a href="../quiz/" aria-current="page">Games</a>
+<a href="../quotes/">Psychic Visions</a>
 </nav>
 <section id="alias">
 <h1>Gus Alias Generator</h1>
@@ -42,7 +41,7 @@ nav a{text-decoration:none}
 <p id="copy-status" role="status"></p>
 </section>
 <section id="pineapple" hidden>
-<h1>Find the Pineapple</h1>
+<h1>Find the Missing Pineapple</h1>
 <p>Spot the tiny pineapple outline in the office and tap it. There are three hiding spots to find.</p>
 <div id="scene">
 <img src="../psych-homepage-poster.webp" width="632" height="360" alt="Detective office with framed pictures, a desk, and windows overlooking the water">
@@ -64,7 +63,6 @@ const mode = new URLSearchParams(location.search).get('game');
 const hunting = mode === 'pineapple';
 document.querySelector('#alias').hidden = hunting;
 document.querySelector('#pineapple').hidden = !hunting;
-document.querySelector(hunting ? 'a[href="?game=pineapple"]' : 'a[href="?game=alias"]').setAttribute('aria-current', 'page');
 
 const firstNames = ['Detective', 'Dwayne', 'Professor', 'Agent', 'Reginald', 'Doctor', 'Bernard'];
 const nicknames = ['Pancake', 'Waffle', 'Snackwell', 'Pudding', 'Crouton', 'Noodle', 'Sundae'];
@@ -91,9 +89,21 @@ document.querySelector('#copy').onclick = async () => {
 document.querySelector('#generate').onclick();
 
 const spots = [
-  {x: 13, y: 69, hint: 'Look low on the left side of the office.'},
-  {x: 91, y: 72, hint: 'Look near the right edge of the desk.'},
-  {x: 29, y: 22, hint: 'Look high on the wall, near the picture frames.'}
+  {
+    x: 8.5, y: 12, outline: '#64573e', size: '2.6vw', stroke: 1.65, tilt: '-8deg',
+    path: 'M7 10 5 4l5 3 2-6 2 6 5-3-2 6M7 10c-3 3-4 8-4 12 0 5 3 8 9 8s9-3 9-8c0-4-1-9-4-12ZM8 15l8 11m0-11L8 26',
+    hint: 'Look inside the upper-left picture frame.'
+  },
+  {
+    x: 41, y: 59, outline: '#786579', size: '2.3vw', stroke: 1.8, tilt: '9deg',
+    path: 'M9 10 6 5l4 2 2-6 2 6 4-2-3 5M9 10h6c4 1 5 6 5 11 0 6-3 10-8 10s-8-4-8-10c0-5 1-10 5-11Zm-2 8h10M7 23h10M12 14v13',
+    hint: 'Look for a stitched shape in the plaid shirt.'
+  },
+  {
+    x: 80, y: 76, outline: '#704730', size: '2.8vw', stroke: 1.45, tilt: '14deg',
+    path: 'M7 12 3 5l6 4 3-7 3 7 6-4-4 7M7 12c-4 2-5 6-5 9 0 5 4 8 10 8s10-3 10-8c0-3-1-7-5-9ZM6 20c4-3 8-3 12 0m-10 4c3-2 5-2 8 0',
+    hint: 'Look along the wood grain on the front of the desk.'
+  }
 ];
 const target = document.querySelector('#target');
 const huntStatus = document.querySelector('#hunt-status');
@@ -104,6 +114,11 @@ function startRound() {
   const spot = spots[round];
   target.style.setProperty('--x', spot.x + '%');
   target.style.setProperty('--y', spot.y + '%');
+  target.style.setProperty('--outline', spot.outline);
+  target.style.setProperty('--size', spot.size);
+  target.style.setProperty('--stroke', spot.stroke);
+  target.style.setProperty('--tilt', spot.tilt);
+  target.querySelector('path').setAttribute('d', spot.path);
   target.classList.remove('found');
   target.disabled = false;
   hint.hidden = false;

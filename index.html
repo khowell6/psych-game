@@ -3,131 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Psych Bonus Games</title>
-<link rel="stylesheet" href="../psych-theme.css">
+<meta name="apple-mobile-web-app-title" content="Wait for iiiit">
+<meta name="theme-color" content="#12231e">
+<link rel="apple-touch-icon" href="./icon-180.png?v=2">
+<link rel="icon" href="./icon-192.png?v=2">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Wait for iiiit… · Psych Arcade</title>
+<link rel="stylesheet" href="./psych-theme.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:20px 16px;font:1rem/1.5 system-ui,sans-serif}
 main{max-width:620px;margin:auto}
-nav,.actions{display:flex;flex-wrap:wrap;gap:10px}
-nav a,button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--paper);font:inherit;font-weight:750}
-nav a{text-decoration:none}
-.actions button:first-child{background:var(--green);color:#192409}
-#alias-name{font-size:clamp(1.65rem,6vw,2.5rem);color:var(--green);overflow-wrap:anywhere}
-#scene{position:relative;margin:14px 0;border-radius:14px;overflow:hidden;background:var(--panel)}
-#scene img{display:block;width:100%;height:auto}
-#target{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--outline,#2b211b);cursor:pointer}
-#target svg{width:clamp(9px,2.3vw,14px);height:auto;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
-#target.found{background:#181320d9;outline:2px solid var(--green);color:var(--green)}
-#target.found svg,#target:focus-visible svg{opacity:1}
-#target:focus-visible{background:#181320d9;color:var(--green)}
-[hidden]{display:none!important}
+h2{font-size:1.1rem;margin:0 0 8px}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Psych Arcade">
-<a href="../">Home</a>
-<a href="../quiz/">All Games</a>
-<a href="?game=alias">Gus Alias Generator</a>
-<a href="?game=pineapple">Find the Pineapple</a>
+<h1>🍍 Wait for iiiit…</h1>
+<nav class="arcade-nav" aria-label="Psych Arcade">
+<a href="./" aria-current="page">Home</a>
+<a href="./quiz/">Games</a>
+<a href="./quotes/">Psychic Visions</a>
 </nav>
-<section id="alias">
-<h1>Gus Alias Generator</h1>
-<p id="alias-name" aria-live="polite"></p>
-<div class="actions">
-<button id="generate" type="button">New Alias</button>
-<button id="copy" type="button">Copy Alias</button>
-</div>
-<p id="copy-status" role="status"></p>
-</section>
-<section id="pineapple" hidden>
-<h1>Find the Pineapple</h1>
-<p>Spot the tiny pineapple outline in the office and tap it. There are three hiding spots to find.</p>
-<div id="scene">
-<img src="../psych-homepage-poster.webp" width="632" height="360" alt="Detective office with framed pictures, a desk, and windows overlooking the water">
-<button id="target" type="button" aria-label="Hidden pineapple">
-<svg viewBox="0 0 24 32" aria-hidden="true" focusable="false">
-<path d="M8 11 4 4l5 3 3-6 3 6 5-3-4 7M8 11c-4 1-6 5-6 10 0 6 4 10 10 10s10-4 10-10c0-5-2-9-6-10ZM8 17l8 8m0-8-8 8"/>
-</svg>
-</button>
-</div>
-<p id="hunt-status" role="status"></p>
-<div class="actions">
-<button id="hint" type="button">Get a Hint</button>
-<button id="advance" type="button" hidden>Next Round</button>
-</div>
-</section>
+<h2 id="home-video-label">Watch the intro</h2>
+<video controls autoplay muted playsinline preload="metadata" poster="./psych-homepage-poster.webp" src="./psych-homepage.mp4" aria-labelledby="home-video-label"></video>
+
 </main>
-<script>
-const mode = new URLSearchParams(location.search).get('game');
-const hunting = mode === 'pineapple';
-document.querySelector('#alias').hidden = hunting;
-document.querySelector('#pineapple').hidden = !hunting;
-document.querySelector(hunting ? 'a[href="?game=pineapple"]' : 'a[href="?game=alias"]').setAttribute('aria-current', 'page');
-
-const firstNames = ['Detective', 'Dwayne', 'Professor', 'Agent', 'Reginald', 'Doctor', 'Bernard'];
-const nicknames = ['Pancake', 'Waffle', 'Snackwell', 'Pudding', 'Crouton', 'Noodle', 'Sundae'];
-const lastNames = ['McSnacks', 'von Syrup', 'Featherbottom', 'Waffleton', 'Jones', 'Butterfield'];
-const aliasName = document.querySelector('#alias-name');
-const copyStatus = document.querySelector('#copy-status');
-const pick = items => items[Math.floor(Math.random() * items.length)];
-document.querySelector('#generate').onclick = () => {
-  let name;
-  do {
-    name = [pick(firstNames), pick(nicknames), pick(lastNames)].join(' ');
-  } while (name === aliasName.textContent);
-  aliasName.textContent = name;
-  copyStatus.textContent = '';
-};
-document.querySelector('#copy').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(aliasName.textContent);
-    copyStatus.textContent = 'Alias copied.';
-  } catch {
-    copyStatus.textContent = 'Press and hold your alias to copy it.';
-  }
-};
-document.querySelector('#generate').onclick();
-
-const spots = [
-  {x: 8.5, y: 12, outline: '#544833', hint: 'Look inside the upper-left picture frame.'},
-  {x: 41, y: 59, outline: '#685867', hint: 'Look for a shape tucked into the plaid shirt.'},
-  {x: 80, y: 76, outline: '#67402c', hint: 'Look along the wood grain on the front of the desk.'}
-];
-const target = document.querySelector('#target');
-const huntStatus = document.querySelector('#hunt-status');
-const hint = document.querySelector('#hint');
-const advance = document.querySelector('#advance');
-let round = 0;
-function startRound() {
-  const spot = spots[round];
-  target.style.setProperty('--x', spot.x + '%');
-  target.style.setProperty('--y', spot.y + '%');
-  target.style.setProperty('--outline', spot.outline);
-  target.classList.remove('found');
-  target.disabled = false;
-  hint.hidden = false;
-  advance.hidden = true;
-  huntStatus.textContent = 'Round ' + (round + 1) + ' of ' + spots.length;
-}
-target.onclick = () => {
-  const last = round === spots.length - 1;
-  target.disabled = true;
-  target.classList.add('found');
-  huntStatus.textContent = last ? 'You found all ' + spots.length + ' pineapples!' : 'You found it!';
-  hint.hidden = true;
-  advance.textContent = last ? 'Play Again' : 'Next Round';
-  advance.hidden = false;
-  advance.focus();
-};
-hint.onclick = () => { huntStatus.textContent = spots[round].hint; };
-advance.onclick = () => {
-  round = (round + 1) % spots.length;
-  startRound();
-  hint.focus();
-};
-startRound();
-</script>
 </body>
 </html>
