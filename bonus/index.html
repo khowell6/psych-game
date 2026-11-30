@@ -16,8 +16,11 @@ nav a{text-decoration:none}
 #alias-name{font-size:clamp(1.65rem,6vw,2.5rem);color:var(--green);overflow-wrap:anywhere}
 #scene{position:relative;margin:14px 0;border-radius:14px;overflow:hidden;background:var(--panel)}
 #scene img{display:block;width:100%;height:auto}
-#target{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:none;font-size:clamp(12px,3.3vw,20px);cursor:pointer}
-#target.found{background:#181320d9;outline:2px solid var(--green);font-size:24px}
+#target{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:none;color:#2b211b;cursor:pointer}
+#target svg{width:clamp(12px,3.2vw,19px);height:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.8}
+#target.found{background:#181320d9;outline:2px solid var(--green);color:var(--green)}
+#target.found svg,#target:focus-visible svg{opacity:1}
+#target:focus-visible{background:#181320d9;color:var(--green)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -40,10 +43,14 @@ nav a{text-decoration:none}
 </section>
 <section id="pineapple" hidden>
 <h1>Find the Pineapple</h1>
-<p>Spot the tiny pineapple in the office and tap it. There are three hiding spots to find.</p>
+<p>Spot the tiny pineapple outline in the office and tap it. There are three hiding spots to find.</p>
 <div id="scene">
 <img src="../psych-homepage-poster.webp" width="632" height="360" alt="Detective office with framed pictures, a desk, and windows overlooking the water">
-<button id="target" type="button" aria-label="Hidden pineapple">🍍</button>
+<button id="target" type="button" aria-label="Hidden pineapple">
+<svg viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+<path d="M8 11 4 4l5 3 3-6 3 6 5-3-4 7M8 11c-4 1-6 5-6 10 0 6 4 10 10 10s10-4 10-10c0-5-2-9-6-10ZM8 17l8 8m0-8-8 8"/>
+</svg>
+</button>
 </div>
 <p id="hunt-status" role="status"></p>
 <div class="actions">
