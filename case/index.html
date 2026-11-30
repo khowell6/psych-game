@@ -23,15 +23,15 @@ fieldset{border:1px solid #9b78ab;border-radius:12px;margin:16px 0;padding:12px}
 <a href="../">Back to Psych</a>
 <h1>The Case of the Missing Pineapple</h1>
 <div class="cartoon" id="cartoon" aria-hidden="true">🍍🔎</div>
-<p>The evidence-room pineapple vanished during a five-minute coffee break. Time for a very convincing psychic vision.</p>
+<p>The pineapple disappeared from the detective office. In the case footage, one detective has a psychic hunch and his partner ends up holding a pineapple wedge. The fruit is still missing. Where did it go?</p>
 <button type="button" id="clue">I’m Sensing Something…</button>
 <ol id="clues" aria-live="polite"></ol>
 <fieldset id="suspects" disabled>
-<legend>Who moved the pineapple?</legend>
+<legend>Where’s the rest of the pineapple?</legend>
 <div class="choices">
-<button type="button" value="janitor">The janitor</button>
-<button type="button" value="photographer">The photographer</button>
-<button type="button" value="guitarist">The guitarist</button>
+<button type="button" value="desk">In the desk drawer</button>
+<button type="button" value="fridge">In the office fridge</button>
+<button type="button" value="car">In the car</button>
 </div>
 </fieldset>
 <p id="result" tabindex="-1"></p>
@@ -39,9 +39,9 @@ fieldset{border:1px solid #9b78ab;border-radius:12px;margin:16px 0;padding:12px}
 </main>
 <script>
 const evidence = [
-  'A single strip of black camera tape is stuck to the empty fruit stand.',
-  'The janitor’s cart was outside the whole time. The guitarist’s rehearsal was livestreamed.',
-  'The photographer’s contact sheet shows a pineapple wearing sunglasses. The timestamp matches the coffee break.'
+  'The wedge in the footage is freshly cut. A cutting board beside the office sink has pineapple juice on it.',
+  'There’s no rind in the trash. Someone washed a knife and left the lid of a food container by the sink.',
+  'A clear container on the middle shelf is fogged up. You can just make out a pineapple crown through the lid.'
 ];
 const clue = document.querySelector('#clue');
 const clues = document.querySelector('#clues');
@@ -63,13 +63,13 @@ clue.onclick = () => {
 };
 suspects.querySelectorAll('button').forEach(button => {
   button.onclick = () => {
-    const correct = button.value === 'photographer';
+    const correct = button.value === 'fridge';
     suspects.disabled = true;
     clue.disabled = true;
-    cartoon.textContent = '📸🍍😎';
+    cartoon.textContent = '🍍🧊😎';
     cartoon.classList.add('reveal');
-    result.textContent = (correct ? 'Case closed in '+revealed+(revealed === 1 ? ' clue! ' : ' clues! ') : 'The photographer did it. ')+
-      'The contact sheet gave it away. It was a glamour shoot. The pineapple insisted on sunglasses.';
+    result.textContent = (correct ? 'Case closed in '+revealed+(revealed === 1 ? ' clue! ' : ' clues! ') : 'It was in the office fridge. ')+
+      'The wedge was a taste test. The rest was being chilled for later. That’s one very elaborate way to announce snack time.';
     replay.hidden = false;
     result.focus();
   };
