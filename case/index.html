@@ -3,100 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Pineapple Clip · Psych Arcade</title>
+<meta http-equiv="refresh" content="0; url=../quiz/">
+<title>Psych Trivia · Psych Arcade</title>
 <link rel="stylesheet" href="../psych-theme.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;padding:20px 16px;font:1rem/1.5 system-ui,sans-serif}
-main{max-width:620px;margin:auto}
-h1{font-size:clamp(1.8rem,6vw,2.6rem)}
-.panel{margin:16px 0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-#progress{margin:0;color:var(--green);font-weight:700}
-h2{font-size:1.25rem}
-.choices{display:grid;gap:8px}
-button{min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;text-align:left}
-button:disabled{opacity:.75}
-button.correct,#next,#replay{background:var(--green);color:#192409;border-color:transparent}
-#feedback:empty{display:none}
-[hidden]{display:none!important}
-</style>
 </head>
 <body>
 <main>
-<a href="../">Back to Psych Arcade</a>
-<h1>Investigate the Pineapple Clip</h1>
-<p>Watch the scene, then see how much you noticed. Rewatch it anytime.</p>
-<video controls playsinline preload="none" poster="../psych-homepage-poster.webp" src="../psych-homepage.mp4" aria-label="Opening scene"></video>
-<section class="panel" aria-label="Clip questions">
-<p id="progress"></p>
-<h2 id="prompt" tabindex="-1"></h2>
-<div class="choices" id="choices"></div>
-<p id="feedback" role="status"></p>
-<button id="next" type="button" hidden>Next question</button>
-<button id="replay" type="button" hidden>Play Again</button>
-</section>
-<a href="../quiz/">Play Psych Trivia</a>
+<p><a href="../quiz/">Play Psych Trivia</a></p>
+<p><a href="../">Back to the Psych homepage</a></p>
 </main>
-<script>
-const questions = [
-  { prompt: 'What’s visible through the office windows?', options: ['Palm trees and water', 'A parking garage', 'A mountain trail'], answer: 0, detail: 'Palm trees and blue water are visible behind the detectives.' },
-  { prompt: 'What is the detective in plaid doing at the start?', options: ['Writing in a notebook', 'Holding his fingers to his temple', 'Looking through binoculars'], answer: 1, detail: 'He holds his fingers to his temple while his partner watches.' },
-  { prompt: 'What does the detective in blue end up holding?', options: ['A yellow notepad', 'A coffee mug', 'A pineapple wedge'], answer: 2, detail: 'Look at the close-up near the end for the pineapple wedge.' }
-];
-const progress = document.querySelector('#progress');
-const prompt = document.querySelector('#prompt');
-const choices = document.querySelector('#choices');
-const feedback = document.querySelector('#feedback');
-const next = document.querySelector('#next');
-const replay = document.querySelector('#replay');
-let index = 0;
-let score = 0;
-
-function showQuestion() {
-  const question = questions[index];
-  progress.textContent = 'Question '+(index + 1)+' of '+questions.length;
-  prompt.textContent = question.prompt;
-  feedback.textContent = '';
-  next.hidden = true;
-  replay.hidden = true;
-  choices.replaceChildren(...question.options.map((option, optionIndex) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = option;
-    button.onclick = () => {
-      const correct = optionIndex === question.answer;
-      score += Number(correct);
-      for (const item of choices.children) item.disabled = true;
-      choices.children[question.answer].classList.add('correct');
-      feedback.textContent = (correct ? 'Correct. ' : 'Missed that one. ')+question.detail;
-      next.textContent = index + 1 === questions.length ? 'See Results' : 'Next Question';
-      next.hidden = false;
-      next.focus();
-    };
-    return button;
-  }));
-}
-next.onclick = () => {
-  index++;
-  if (index < questions.length) {
-    showQuestion();
-  } else {
-    progress.textContent = 'Case Closed';
-    prompt.textContent = score+' of '+questions.length+' details spotted';
-    choices.replaceChildren();
-    feedback.textContent = '';
-    next.hidden = true;
-    replay.hidden = false;
-  }
-  prompt.focus();
-};
-replay.onclick = () => {
-  index = 0;
-  score = 0;
-  showQuestion();
-  prompt.focus();
-};
-showQuestion();
-</script>
 </body>
 </html>

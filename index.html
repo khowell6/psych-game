@@ -11,7 +11,6 @@
 @media(prefers-reduced-motion:reduce){#psych.revealing::before{animation:none}}
 #audio-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}#sound{font-size:.9rem;padding:8px 14px}#game-links{display:grid;gap:8px;margin-bottom:12px}
 #game-links a{display:block;padding:13px 17px;border-radius:12px;background:#bbee31;color:#192409;text-align:center;font-weight:850;text-decoration:none}
-#game-links #quiz-link{background:#523864;color:#fff4db}
 #home-video-label{margin:4px 0 6px;font-weight:800}
 #home-video{display:block;width:100%;aspect-ratio:1264/720;object-fit:contain;background:#170e20;border-radius:15px;margin-bottom:12px}
 </style>
@@ -19,9 +18,9 @@
 <main>
 <nav hidden aria-label="Choose a gift"><button aria-pressed="true" data-game="psych">Wait for iiiit…</button><button aria-pressed="false" data-game="cheese">Moldy Cheese</button></nav>
 <header><h1>🍍 Wait for iiiit…</h1></header>
-<div id="game-links" aria-label="Psych games"><a id="case-launch" href="./case/">Investigate the Pineapple Clip</a><a id="quiz-link" href="./quiz/">Play Psych Trivia</a></div>
+<div id="game-links" aria-label="Psych games"><a id="quiz-link" href="./quiz/">Play Psych Trivia</a></div>
 
-<p id="home-video-label">Opening scene</p>
+<p id="home-video-label">Watch the intro</p>
 <video id="home-video" controls playsinline preload="none" poster="./psych-homepage-poster.webp" src="./psych-homepage.mp4" aria-labelledby="home-video-label"></video>
 <h2>Quote Shuffle</h2>
 <section id="psych" aria-label="Wait for iiiit"><p id="quote" aria-live="polite">Tap for a line.</p><button id="sense">I’M SENSING SOMETHING…</button></section>
