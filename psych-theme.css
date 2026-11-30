@@ -1,0 +1,7 @@
+:root{color-scheme:dark;--ink:#181320;--panel:#2a2033;--line:#55465d;--paper:#fff4db;--green:#c6ed59}
+body{background:radial-gradient(ellipse at top,#392640,var(--ink) 68%);color:var(--paper);min-height:100svh}
+h1{line-height:1.12;margin:14px 0 8px}
+a{color:var(--green)}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+video{display:block;width:100%;aspect-ratio:1264/720;object-fit:contain;background:var(--ink);border-radius:14px}
